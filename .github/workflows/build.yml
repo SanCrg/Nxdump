@@ -20,18 +20,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
       - name: Extract project
         run: unzip -q nxdump-main.zip -d .
 
       - name: Build APK
         working-directory: nxdump-main
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NxDump-apk
           path: nxdump-main/app/build/outputs/apk/release/*.apk
-          
